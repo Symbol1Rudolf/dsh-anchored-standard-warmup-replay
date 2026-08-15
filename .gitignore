@@ -1,0 +1,10 @@
+# 发布自检产生的临时文件(推送前删除或忽略)
+node_modules/
+package-lock.json
+npm-debug.log*
+
+# 备份与系统文件
+*.bak
+*.bak-*
+.DS_Store
+Thumbs.db

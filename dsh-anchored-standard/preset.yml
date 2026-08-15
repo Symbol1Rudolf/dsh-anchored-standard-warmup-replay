@@ -1,0 +1,2 @@
+name: "PRO·V4 锚定 (对标 Minimal 基线 98/99)"
+description: "适用于 deepseek-v4-pro (官方 API)。推理等级建议 MAX(锚定实证样本均运行于 MAX;HIGH/DEFAULT 未验证)。首轮 Minimal 双工具 + 1024 token 预算双保险锚定(「We need」轨迹),首次工具调用/回复后晋升完整 25 项 Standard 工具。对标 V4 Pro Minimal 模式 Project2 跑分(作者实测 98/99,非第三方复现);本会话实测 let me=0 锚定稳定。推荐场景:高难度构建/复杂多步任务/重视质量的代码工作。不适合:节省 token 的轻量任务(请用 Flash·warmup 重放)。会话一旦开始不可切换模式。"

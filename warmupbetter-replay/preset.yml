@@ -1,0 +1,2 @@
+name: "Flash·warmup 重放 (flash 省钱·零首轮开销)"
+description: "适用于 deepseek-v4-flash (官方 API)。推理等级建议 HIGH 或 MAX(实测:DEFAULT 下思考为 let me 风格、HIGH/MAX 下为 We need 风格;首轮为重放、不受影响)。首轮重放预录 COT 不调用模型(省一次调用),第二轮起真实模型 + 完整 Standard 工具。fail-soft 兜底:replay 文件损坏自动回退真实模型,不会卡死。推荐场景:中等质量任务/快速验证/想压低 token 消耗。不适合:要求极高质量的关键决策(请用 PRO·V4 锚定)。会话一旦开始不可切换模式。"

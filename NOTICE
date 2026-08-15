@@ -1,0 +1,60 @@
+DSH Preset 整合包 (A+B) — 基座来源与修改说明
+
+0. 思路引用(非代码基座)
+
+   - Pristine 思路:
+       https://github.com/YeEeck/dsh-pristine
+     warmupbetter / warmupbetter-replay 的「首轮纯净 Minimal」思路参考自
+     dsh-pristine;本包为思路引用,未复制其代码,故其不进入 LICENSE 的
+     版权行,仅在此处致谢。
+
+   - Anchored Standard 思路:
+       https://github.com/xiaobright/dsh-anchored-standard
+     这是 0liveiraaa/myDshPresets 原 README 与 dsh-anchored-standard
+     原 README 中共同声明的思路参考。关键锚定证据为原仓库 issue #6、
+     issue #11 的控制变量实验:
+       - Minimal 工具 schema + adapter 默认 256000 → 5/5 锚定;
+       - 任意 schema + max_tokens=1024 → 26/32 "We need" 风格
+         (独立于工具描述)。
+     本包 dsh-anchored-standard 的「1024 cap 双保险」即把 issue #11 的
+     结论固化为 bootstrapMaxTokens: 1024,与 Minimal schema 锚定并行运行。
+
+1. dsh-anchored-standard
+
+   代码基座: https://github.com/xiaobright/dsh-anchored-standard
+             commit a1e1c1d
+
+   双保险修改:
+   - agent.cordis.yml 的 tool-bootstrap config 增加 bootstrapMaxTokens: 1024
+     (首轮在 Minimal 工具 schema 锚定之外,并行启用 1024 token cap 锚定;
+      晋升后由 tool-bootstrap.mjs 自动剥离。)
+   - preset.yml 使用发布菜单名
+     「PRO·V4 锚定 (对标 Minimal 基线 98/99)」及发布 description。
+   - tool-bootstrap.mjs 未改动。
+
+2. warmupbetter-replay
+
+   代码基座: https://github.com/0liveiraaa/myDshPresets
+             (warmupbetter-replay 目录)
+
+   修改: preset.yml 使用发布菜单名
+         「Flash·warmup 重放 (flash 省钱·零首轮开销)」及发布 description;
+         agent.cordis.yml / warmup-replay.mjs / replay.json 未改动。
+
+   原 README 的致谢指向在此保留:
+   - Pristine 思路参考 YeEeck/dsh-pristine;
+   - Anchored Standard 思路参考 xiaobright/dsh-anchored-standard。
+
+3. DeepSeek Harness 基座
+
+   两个 preset 的 agent.cordis.yml 均包含改编自 DeepSeek Harness
+   Standard/Minimal preset 的内容:
+     https://github.com/deepseek-ai/deepseek-harness
+     commit 47f943859bef60e4160492346772ded9b24f765a
+   DeepSeek Harness 以 MIT License 分发:
+     Copyright (c) 2026 DeepSeek
+   完整 MIT 许可文本见本仓库 LICENSE,以及
+   warmupbetter-replay/LICENSE.deepseek-harness。
+
+DeepSeek 与 DeepSeek Harness 是其各自所有者的名称。本项目为社区项目,
+与 DeepSeek 无隶属关系,亦未获其背书。
